@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Physio Therapy Session Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <section id="landing-view" class="landing-view">
+    <div class="landing-backdrop landing-backdrop--one"></div>
+    <div class="landing-backdrop landing-backdrop--two"></div>
+    <header class="landing-topbar">
+      <div>
+        <p class="eyebrow">Physio Therapy Session Tracker</p>
+        <strong class="brand-title">Recover Better</strong>
+      </div>
+      <div class="landing-topbar__actions">
+        <button id="theme-toggle" class="theme-toggle" type="button">Dark Mode</button>
+        <button id="open-auth-button" class="btn btn--primary" type="button">Login</button>
+      </div>
+    </header>
+    <div class="landing-layout">
+      <section class="landing-copy">
+        <p class="eyebrow">Introduction</p>
+        <h1>Track recovery, book sessions, and follow exercises with one calm physio companion.</h1>
+        <p class="hero-copy">
+          Use the tracker to monitor pain, log exercises, save appointments, and stay consistent with movement
+          routines for back pain, neck pain, knees, shoulders, and posture recovery.
+        </p>
+        <div class="landing-actions">
+          <button id="hero-login-button" class="btn btn--primary" type="button">Open Login</button>
+          <button id="hero-signup-button" class="btn btn--secondary" type="button">Create Account</button>
+        </div>
+      </section>
+      <section class="intro-cards">
+        <article class="intro-card intro-card--large">
+          <span class="intro-card__label">Daily health tracking</span>
+          <strong>Pain score, progress notes, and completed exercises stay in one timeline.</strong>
+        </article>
+        <article class="intro-card">
+          <span class="intro-card__label">Appointments</span>
+          <strong>Save date, time, therapist, and your main physical problem before each visit.</strong>
+        </article>
+        <article class="intro-card">
+          <span class="intro-card__label">Exercise guidance</span>
+          <strong>Get simple recovery suggestions matched to the body area you want to improve.</strong>
+        </article>
+      </section>
+    </div>
+  </section>
+
+  <section id="auth-view" class="auth-overlay hidden">
+    <div class="auth-overlay__scrim"></div>
+    <div class="auth-overlay__panel">
+      <div class="auth-card">
+        <div class="auth-card__topbar">
+          <p class="eyebrow">Account Access</p>
+          <button id="close-auth-button" class="btn btn--ghost btn--icon" type="button" aria-label="Close login panel">Close</button>
+        </div>
+        <div class="auth-card__header">
+          <p class="eyebrow">Welcome Back</p>
+          <h2 id="auth-title">Login to your recovery dashboard</h2>
+          <p id="auth-subtitle">Use your account to continue tracking your therapy sessions and health progress.</p>
+        </div>
+        <form id="login-form" class="auth-form">
+          <label>
+            <span>Login as</span>
+            <select id="login-role" name="role" required>
+              <option value="patient">Patient</option>
+              <option value="admin">Doctor / Admin</option>
+            </select>
+          </label>
+          <label id="doctor-name-field" class="hidden">
+            <span>Doctor name</span>
+            <input id="doctor-name-input" type="text" name="doctorDisplayName" placeholder="Enter doctor name">
+          </label>
+          <label>
+            <span>Email address</span>
+            <input type="email" name="email" placeholder="you@example.com" required>
+          </label>
+          <label>
+            <span>Password</span>
+            <input type="password" name="password" placeholder="Enter your password" required>
+          </label>
+          <button type="submit" class="btn btn--primary">Login</button>
+        </form>
+        <form id="signup-form" class="auth-form hidden">
+          <label>
+            <span>Full name</span>
+            <input type="text" name="name" placeholder="Your name" required>
+          </label>
+          <label>
+            <span>Email address</span>
+            <input type="email" name="email" placeholder="you@example.com" required>
+          </label>
+          <label>
+            <span>Password</span>
+            <input type="password" name="password" placeholder="Create a password" required>
+          </label>
+          <label>
+            <span>Confirm password</span>
+            <input type="password" name="confirmPassword" placeholder="Repeat your password" required>
+          </label>
+          <button type="submit" class="btn btn--primary">Create Account</button>
+        </form>
+        <p id="auth-feedback" class="feedback" aria-live="polite"></p>
+        <div class="auth-switch">
+          <span id="auth-switch-copy">New customer?</span>
+          <button id="auth-switch-button" class="btn btn--ghost" type="button">Create an account</button>
+        </div>
+        <div class="auth-note">
+          Demo mode: patient and doctor accounts stay in this browser for now. Doctor demo login: doctor@physio.com / admin123
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main id="dashboard-view" class="app-panel hidden">
+    <header class="topbar">
+      <div>
+        <p id="dashboard-kicker" class="eyebrow">Personal Recovery Space</p>
+        <h2 id="welcome-heading">Hello</h2>
+      </div>
+      <div class="topbar__actions">
+        <span id="today-date" class="topbar__date"></span>
+        <button id="logout-button" class="btn btn--secondary" type="button">Logout</button>
+      </div>
+    </header>
+
+    <nav class="section-tabs" aria-label="Dashboard sections">
+      <button class="tab-button tab-button--active" data-section="overview" type="button">Overview</button>
+      <button class="tab-button" data-section="progress" type="button">Recovery Tracker</button>
+      <button class="tab-button" data-section="appointments" type="button">Appointments</button>
+      <button class="tab-button" data-section="exercises" type="button">Exercises</button>
+      <button class="tab-button hidden" data-section="admin" type="button">Admin Page</button>
+    </nav>
+
+    <div class="dashboard-grid">
+      <section class="panel panel--highlight" data-panel="overview">
+        <div class="panel__header">
+          <div>
+            <p class="eyebrow">Overview</p>
+            <h3>Recovery snapshot</h3>
+          </div>
+          <span class="badge">Protected area</span>
+        </div>
+        <div class="metrics">
+          <article class="metric-card"><span>Total recovery logs</span><strong id="metric-progress-count">0</strong></article>
+          <article class="metric-card"><span>Average pain level</span><strong id="metric-average-pain">0</strong></article>
+          <article class="metric-card"><span>Upcoming sessions</span><strong id="metric-upcoming-count">0</strong></article>
+          <article class="metric-card"><span>Latest update</span><strong id="metric-last-update">No logs yet</strong></article>
+        </div>
+        <div class="overview-columns">
+          <article class="mini-panel">
+            <div class="panel__header"><h4>Recent recovery entries</h4></div>
+            <div id="recent-progress-list" class="stack-list"></div>
+          </article>
+          <article class="mini-panel">
+            <div class="panel__header"><h4>Next appointments</h4></div>
+            <div id="upcoming-appointments-list" class="stack-list"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel hidden" data-panel="progress">
+        <div class="panel__header">
+          <div>
+            <p class="eyebrow">Recovery Tracker</p>
+            <h3>Log your physical progress</h3>
+          </div>
+        </div>
+        <form id="progress-form" class="data-form">
+          <label><span>Date</span><input class="input--date" type="date" name="date" required></label>
+          <label>
+            <span>Problem area</span>
+            <select name="bodyArea" required>
+              <option value="">Select area</option>
+              <option value="Neck pain">Neck pain</option>
+              <option value="Back pain">Back pain</option>
+              <option value="Knee pain">Knee pain</option>
+              <option value="Shoulder pain">Shoulder pain</option>
+              <option value="Posture / stiffness">Posture / stiffness</option>
+              <option value="Hip pain">Hip pain</option>
+              <option value="Ankle pain">Ankle pain</option>
+              <option value="Wrist pain">Wrist pain</option>
+              <option value="Elbow pain">Elbow pain</option>
+              <option value="Sciatica">Sciatica</option>
+            </select>
+          </label>
+          <label><span>Pain level (1-10)</span><input type="number" name="painLevel" min="1" max="10" placeholder="5" required></label>
+          <label><span>Completed exercises</span><input type="text" name="completedExercises" placeholder="Wall slides, breathing drill" required></label>
+          <label class="field--wide"><span>Notes</span><textarea name="notes" rows="4" placeholder="What improved or felt difficult today?" required></textarea></label>
+          <label>
+            <span>Recovery status</span>
+            <select name="status" required>
+              <option value="">Select status</option>
+              <option value="Improving">Improving</option>
+              <option value="Stable">Stable</option>
+              <option value="Needs attention">Needs attention</option>
+            </select>
+          </label>
+          <button type="submit" class="btn btn--primary">Save Progress</button>
+        </form>
+        <p id="progress-feedback" class="feedback" aria-live="polite"></p>
+        <div id="progress-list" class="entry-list"></div>
+      </section>
+
+      <section class="panel hidden" data-panel="appointments">
+        <div class="panel__header">
+          <div>
+            <p class="eyebrow">Appointments</p>
+            <h3>Track your therapy sessions</h3>
+          </div>
+        </div>
+        <form id="appointment-form" class="data-form">
+          <label><span>Session date</span><input class="input--date" type="date" name="date" required></label>
+          <label>
+            <span>Session time</span>
+            <div class="time-selectors">
+              <select id="appointment-hour-select" name="appointmentHour" required>
+                <option value="">Hour</option>
+              </select>
+              <select id="appointment-minute-select" name="appointmentMinute" required>
+                <option value="">Minute</option>
+              </select>
+              <select id="appointment-meridiem-select" name="appointmentMeridiem" required>
+                <option value="">AM/PM</option>
+                <option value="AM">AM</option>
+                <option value="PM">PM</option>
+              </select>
+            </div>
+          </label>
+          <label><span>Therapist or session title</span><input type="text" name="titleOrTherapist" placeholder="Dr. Sharma / Mobility Session" required></label>
+          <label><span>Session type</span><input type="text" name="sessionType" placeholder="Manual therapy, posture check" required></label>
+          <label>
+            <span>Main problem</span>
+            <select name="problemArea" required>
+              <option value="">Select problem</option>
+              <option value="Neck pain">Neck pain</option>
+              <option value="Back pain">Back pain</option>
+              <option value="Knee pain">Knee pain</option>
+              <option value="Shoulder pain">Shoulder pain</option>
+              <option value="Posture / stiffness">Posture / stiffness</option>
+              <option value="Hip pain">Hip pain</option>
+              <option value="Ankle pain">Ankle pain</option>
+              <option value="Wrist pain">Wrist pain</option>
+              <option value="Elbow pain">Elbow pain</option>
+              <option value="Sciatica">Sciatica</option>
+            </select>
+          </label>
+          <label>
+            <span>Status</span>
+            <select name="status" required>
+              <option value="">Select status</option>
+              <option value="Upcoming">Upcoming</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </label>
+          <label class="field--wide"><span>Goals / notes</span><textarea name="notes" rows="4" placeholder="Range of motion review, lower back mobility" required></textarea></label>
+          <button type="submit" class="btn btn--primary">Save Appointment</button>
+        </form>
+        <p id="appointment-feedback" class="feedback" aria-live="polite"></p>
+        <div class="split-columns">
+          <article class="mini-panel"><div class="panel__header"><h4>Upcoming sessions</h4></div><div id="appointments-upcoming" class="entry-list"></div></article>
+          <article class="mini-panel"><div class="panel__header"><h4>Completed sessions</h4></div><div id="appointments-completed" class="entry-list"></div></article>
+        </div>
+      </section>
+
+      <section class="panel hidden" data-panel="exercises">
+        <div class="panel__header">
+          <div>
+            <p class="eyebrow">Exercise Guidance</p>
+            <h3>Choose a problem area</h3>
+          </div>
+          <span class="badge badge--soft">Informational only</span>
+        </div>
+        <div class="exercise-selector">
+          <label>
+            <span>Body area / concern</span>
+            <select id="exercise-filter">
+              <option value="Neck pain">Neck pain</option>
+              <option value="Back pain">Back pain</option>
+              <option value="Knee pain">Knee pain</option>
+              <option value="Shoulder pain">Shoulder pain</option>
+              <option value="Posture / stiffness">Posture / stiffness</option>
+              <option value="Hip pain">Hip pain</option>
+              <option value="Ankle pain">Ankle pain</option>
+              <option value="Wrist pain">Wrist pain</option>
+              <option value="Elbow pain">Elbow pain</option>
+              <option value="Sciatica">Sciatica</option>
+            </select>
+          </label>
+        </div>
+        <p class="safety-note">These exercises are general wellness suggestions and not a medical diagnosis. Stop if pain becomes sharp, radiating, or worse.</p>
+        <div id="exercise-list" class="exercise-grid"></div>
+      </section>
+
+      <section class="panel hidden" data-panel="admin">
+        <div class="panel__header">
+          <div>
+            <p class="eyebrow">Doctor Dashboard</p>
+            <h3>Customer appointments</h3>
+          </div>
+          <span class="badge">Doctor access</span>
+        </div>
+        <div class="metrics metrics--admin">
+          <article class="metric-card"><span>Total booked appointments</span><strong id="metric-admin-total">0</strong></article>
+          <article class="metric-card"><span>Upcoming visits</span><strong id="metric-admin-upcoming">0</strong></article>
+          <article class="metric-card"><span>Unique customers</span><strong id="metric-admin-customers">0</strong></article>
+        </div>
+        <div class="admin-toolbar">
+          <label>
+            <span>Filter by status</span>
+            <select id="admin-status-filter">
+              <option value="all">All appointments</option>
+              <option value="Upcoming">Upcoming</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </label>
+        </div>
+        <div id="admin-appointments-list" class="entry-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
